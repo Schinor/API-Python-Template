@@ -1,0 +1,53 @@
+{
+  "app": {
+    "name": "API Template",
+    "description": "Template de API REST com FastAPI e PostgreSQL",
+    "version": "0.1.0",
+    "environment": "development"
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "reload": true,
+    "workers": 1
+  },
+  "database": {
+    "engine": "postgresql",
+    "host": "localhost",
+    "port": 5432,
+    "user": "user",
+    "password": "password",
+    "database": "dbname",
+    "pool_size": 10,
+    "max_overflow": 20,
+    "echo": false
+  },
+  "cors": {
+    "allow_origins": [
+      "http://localhost",
+      "http://localhost:3000",
+      "http://localhost:8000",
+      "http://localhost:8080"
+    ],
+    "allow_credentials": true,
+    "allow_methods": ["*"],
+    "allow_headers": ["*"]
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  },
+  "security": {
+    "secret_key": "your-secret-key-change-in-production",
+    "algorithm": "HS256",
+    "access_token_expire_minutes": 30
+  },
+  "api": {
+    "prefix": "/api/v1",
+    "endpoints": {
+      "users": "/users",
+      "products": "/products",
+      "orders": "/orders"
+    }
+  }
+}

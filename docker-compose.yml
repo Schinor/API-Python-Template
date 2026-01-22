@@ -1,0 +1,42 @@
+services:
+  api:
+    build: .
+    container_name: api-template-app
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    networks:
+      - api_network
+
+  db:
+    image: postgres:15
+    container_name: api-template-db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: dbname
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d dbname"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - api_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  api_network:
+    driver: bridge
